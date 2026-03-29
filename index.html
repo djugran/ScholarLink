@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ScholarLink – Connect Tutors & Students</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="navbar fade-in">
+    <div class="nav-left">
+      <div class="logo-circle">S</div>
+      <span class="logo-text">ScholarLink</span>
+    </div>
+    <nav class="nav-right">
+      <a href="#how-it-works">How it works</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero fade-in">
+      <div class="hero-text">
+        <h1>Connect tutors with students for meaningful volunteer hours.</h1>
+        <p>
+          ScholarLink helps tutors find students who need free academic support,
+          while tracking volunteer hours in a simple, transparent way.
+        </p>
+        <div class="hero-actions">
+          <button class="btn primary hover-pop" id="scrollToDashboard">Get Started</button>
+          <button class="btn ghost hover-pop">Learn More</button>
+        </div>
+        <div class="hero-stats fade-in-delayed">
+          <div class="hover-pop">
+            <h3>120+</h3>
+            <p>Active tutors</p>
+          </div>
+          <div class="hover-pop">
+            <h3>300+</h3>
+            <p>Students helped</p>
+          </div>
+          <div class="hover-pop">
+            <h3>2,000+</h3>
+            <p>Volunteer hours</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card card hover-pop fade-in-delayed">
+        <h2>Quick Match Preview</h2>
+        <p>See how tutors and students connect on ScholarLink.</p>
+        <div class="match-preview">
+          <div class="match-item">
+            <div class="avatar tutor">T</div>
+            <div>
+              <h4>Alex Rivera</h4>
+              <p>Math • 10th Grade • 15 hrs available</p>
+            </div>
+          </div>
+          <div class="match-item">
+            <div class="avatar student">S</div>
+            <div>
+              <h4>Jordan Lee</h4>
+              <p>Needs help in Algebra II • 3 hrs/week</p>
+            </div>
+          </div>
+          <button class="btn secondary full-width hover-pop">View Sample Matches</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section fade-in">
+      <h2>How ScholarLink works</h2>
+      <div class="grid-3">
+        <div class="info-card hover-pop">
+          <h3>1. Create a profile</h3>
+          <p>
+            Tutors list their subjects, grade levels, and available volunteer hours.
+            Students share what they need help with.
+          </p>
+        </div>
+        <div class="info-card hover-pop">
+          <h3>2. Browse & match</h3>
+          <p>
+            Tutors can browse student requests, and students can browse tutor profiles.
+            Filter by subject, grade, and availability.
+          </p>
+        </div>
+        <div class="info-card hover-pop">
+          <h3>3. Track volunteer hours</h3>
+          <p>
+            Log sessions and hours so tutors can document their volunteering and
+            students can see their progress.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section dashboard fade-in">
+      <div class="dashboard-header">
+        <h2>ScholarLink dashboard</h2>
+        <p>Choose your role and start connecting.</p>
+      </div>
+
+      <div class="role-toggle fade-in-delayed">
+        <button class="role-btn active hover-pop" data-role="tutor">I’m a Tutor</button>
+        <button class="role-btn hover-pop" data-role="student">I’m a Student</button>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Left: Forms -->
+        <div class="panel hover-pop">
+          <div class="panel-header">
+            <h3 id="formTitle">Tutor profile</h3>
+            <p id="formSubtitle">Create a tutor profile so students can find you.</p>
+          </div>
+
+          <form id="tutorForm" class="form">
+            <div class="field">
+              <label>Full name</label>
+              <input type="text" id="tutorName" required />
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input type="email" id="tutorEmail" required />
+            </div>
+            <div class="field">
+              <label>Subjects you can tutor</label>
+              <input type="text" id="tutorSubjects" placeholder="e.g. Algebra, Biology" required />
+            </div>
+            <div class="field">
+              <label>Grade levels</label>
+              <input type="text" id="tutorGrades" placeholder="e.g. 6–8, 9–12" required />
+            </div>
+            <div class="field">
+              <label>Available volunteer hours per week</label>
+              <input type="number" id="tutorHours" min="1" max="40" required />
+            </div>
+            <div class="field">
+              <label>Short bio</label>
+              <textarea id="tutorBio" rows="3" placeholder="Tell students about your experience."></textarea>
+            </div>
+            <button type="submit" class="btn primary full-width hover-pop">Save tutor profile</button>
+          </form>
+
+          <form id="studentForm" class="form hidden">
+            <div class="field">
+              <label>Full name</label>
+              <input type="text" id="studentName" required />
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input type="email" id="studentEmail" required />
+            </div>
+            <div class="field">
+              <label>Subjects you need help with</label>
+              <input type="text" id="studentSubjects" placeholder="e.g. Geometry, Chemistry" required />
+            </div>
+            <div class="field">
+              <label>Your grade level</label>
+              <input type="text" id="studentGrade" placeholder="e.g. 9th grade" required />
+            </div>
+            <div class="field">
+              <label>Preferred hours per week</label>
+              <input type="number" id="studentHours" min="1" max="20" required />
+            </div>
+            <div class="field">
+              <label>Additional details</label>
+              <textarea id="studentDetails" rows="3" placeholder="Share your goals or specific topics."></textarea>
+            </div>
+            <button type="submit" class="btn primary full-width hover-pop">Post student request</button>
+          </form>
+        </div>
+
+        <!-- Right: Listings -->
+        <div class="panel hover-pop">
+          <div class="panel-header">
+            <h3 id="listTitle">Student requests</h3>
+            <p id="listSubtitle">Browse students looking for free tutoring.</p>
+          </div>
+
+          <div class="filters fade-in-delayed">
+            <div class="field">
+              <label>Filter by subject</label>
+              <input type="text" id="filterSubject" placeholder="e.g. Algebra" />
+            </div>
+            <div class="field">
+              <label>Filter by grade</label>
+              <input type="text" id="filterGrade" placeholder="e.g. 10th" />
+            </div>
+            <button class="btn secondary hover-pop" id="clearFilters">Clear filters</button>
+          </div>
+
+          <div id="emptyState" class="empty-state fade-in-delayed">
+            <p>No entries yet. Create a profile or request to see it here.</p>
+          </div>
+
+          <div id="cardList" class="card-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section fade-in">
+      <h2>About ScholarLink</h2>
+      <p class="about-text">
+        ScholarLink is designed to make academic volunteering simple and accessible.
+        Tutors can give back to their communities while building experience, and
+        students get the support they need—completely free.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer fade-in">
+    <p>© <span id="year"></span> ScholarLink. Built for learning and service.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
